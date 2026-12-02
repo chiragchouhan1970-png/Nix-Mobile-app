@@ -1,0 +1,56 @@
+{
+  "expo": {
+    "name": "CEASER NIX",
+    "slug": "ceaser-nix",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/mascot/ceaser_dark_hero.png",
+    "scheme": "ceasernix",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/mascot/ceaser_dark_hero.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#040108"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.ceaser.nix",
+      "infoPlist": {
+        "NSCameraUsageDescription": "CEASER NIX requires camera access to capture smart glasses point-of-view moments and perform AR visual translation.",
+        "NSMicrophoneUsageDescription": "CEASER NIX requires microphone access for voice assistant commands and ambient audio analysis.",
+        "NSBluetoothAlwaysUsageDescription": "CEASER NIX connects to your smart glasses via Bluetooth Low Energy."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/mascot/ceaser_dark_hero.png",
+        "backgroundColor": "#040108"
+      },
+      "package": "com.ceaser.nix",
+      "permissions": [
+        "CAMERA",
+        "RECORD_AUDIO",
+        "BLUETOOTH",
+        "BLUETOOTH_ADMIN",
+        "BLUETOOTH_CONNECT"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/mascot/ceaser_dark_hero.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow CEASER NIX to use your camera for HUD captures."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

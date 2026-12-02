@@ -1,0 +1,442 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-heading: 'Space Grotesk', sans-serif;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    position: fixed;
+    background-color: #040108;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
+  }
+
+  #root {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    overflow: hidden;
+  }
+}
+
+/* Custom animations for Ceaser Nix — Smooth, Calm, Zero-Shake Motion */
+@keyframes float {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0px);
+  }
+  50% {
+    transform: translate3d(0px, -4.5px, 0px);
+  }
+}
+
+@keyframes shadowBreathe {
+  0%, 100% {
+    transform: scaleX(1) scaleY(1);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scaleX(0.92) scaleY(0.94);
+    opacity: 0.28;
+  }
+}
+
+@keyframes idleBlink {
+  0%, 44%, 48%, 92%, 96%, 100% {
+    transform: scaleY(1);
+    opacity: 0;
+  }
+  46%, 94% {
+    transform: scaleY(1.04);
+    opacity: 0.2;
+  }
+}
+
+@keyframes eyelidBlink {
+  0%, 42%, 47%, 88%, 93%, 100% {
+    transform: scaleY(0.02);
+    opacity: 0;
+  }
+  44.5%, 90.5% {
+    transform: scaleY(1);
+    opacity: 0.94;
+  }
+}
+
+@keyframes eyeGaze {
+  0%, 20%, 100% {
+    transform: translate3d(0px, 0px, 0px);
+  }
+  30%, 40% {
+    transform: translate3d(1.1px, -0.35px, 0px);
+  }
+  55%, 65% {
+    transform: translate3d(-1.1px, -0.25px, 0px);
+  }
+  78%, 85% {
+    transform: translate3d(0.25px, 0.45px, 0px);
+  }
+}
+
+/* 12 Distinct Per-Avatar Idle Animations — Purely Vertical, Slow, Smooth Floating (Zero Shake/Tilt/Wobble) */
+@keyframes idleSleekBob {
+  0%, 100% { transform: translate3d(0px, 0px, 0px); }
+  50% { transform: translate3d(0px, -4.5px, 0px); }
+}
+
+@keyframes idleOrbitSway {
+  0%, 100% { transform: translate3d(0px, 0px, 0px); }
+  50% { transform: translate3d(0px, -5.5px, 0px); }
+}
+
+@keyframes idlePlushBounce {
+  0%, 100% { transform: translate3d(0px, 0px, 0px); }
+  50% { transform: translate3d(0px, -4px, 0px); }
+}
+
+@keyframes idleCosmicDrift {
+  0%, 100% { transform: translate3d(0px, 0px, 0px); }
+  50% { transform: translate3d(0px, -5.5px, 0px); }
+}
+
+@keyframes idleServoStep {
+  0%, 100% { transform: translate3d(0px, 0px, 0px); }
+  50% { transform: translate3d(0px, -3.5px, 0px); }
+}
+
+@keyframes idleDreamyBillow {
+  0%, 100% { transform: translate3d(0px, 0px, 0px); }
+  50% { transform: translate3d(0px, -5px, 0px); }
+}
+
+@keyframes idleWoodlandWiggle {
+  0%, 100% { transform: translate3d(0px, 0px, 0px); }
+  50% { transform: translate3d(0px, -4px, 0px); }
+}
+
+@keyframes idleJauntyNod {
+  0%, 100% { transform: translate3d(0px, 0px, 0px); }
+  50% { transform: translate3d(0px, -4.5px, 0px); }
+}
+
+@keyframes idlePetalSway {
+  0%, 100% { transform: translate3d(0px, 0px, 0px); }
+  50% { transform: translate3d(0px, -4.5px, 0px); }
+}
+
+@keyframes idleLiquidJiggle {
+  0%, 100% { transform: translate3d(0px, 0px, 0px); }
+  50% { transform: translate3d(0px, -4px, 0px); }
+}
+
+@keyframes idleBerryHop {
+  0%, 100% { transform: translate3d(0px, 0px, 0px); }
+  50% { transform: translate3d(0px, -4px, 0px); }
+}
+
+@keyframes idleFluffyFloat {
+  0%, 100% { transform: translate3d(0px, 0px, 0px); }
+  50% { transform: translate3d(0px, -5px, 0px); }
+}
+
+/* Conversational Expressions — Stable Vertical Float (Zero Shaking or Tilting) */
+@keyframes exprCalmFloat {
+  0%, 100% { transform: translate3d(0px, 0px, 0px); }
+  50% { transform: translate3d(0px, -4px, 0px); }
+}
+
+/* Facial Mouth Speaking Animation (Animates mouth smoothly without moving body) */
+@keyframes mouthTalk {
+  0%, 100% {
+    transform: translate(-50%, -50%) scaleX(0.92) scaleY(0.35);
+    opacity: 0.72;
+  }
+  25% {
+    transform: translate(-50%, -50%) scaleX(1.02) scaleY(1);
+    opacity: 0.96;
+  }
+  50% {
+    transform: translate(-50%, -50%) scaleX(0.88) scaleY(0.55);
+    opacity: 0.85;
+  }
+  75% {
+    transform: translate(-50%, -50%) scaleX(1.06) scaleY(1.12);
+    opacity: 0.98;
+  }
+}
+
+@keyframes mouthLedTalk {
+  0%, 100% {
+    transform: translate(-50%, -50%) scaleX(0.85) scaleY(0.55);
+    opacity: 0.78;
+  }
+  30% {
+    transform: translate(-50%, -50%) scaleX(1.08) scaleY(1.15);
+    opacity: 1;
+  }
+  60% {
+    transform: translate(-50%, -50%) scaleX(0.95) scaleY(0.75);
+    opacity: 0.9;
+  }
+  85% {
+    transform: translate(-50%, -50%) scaleX(1.12) scaleY(1.22);
+    opacity: 1;
+  }
+}
+
+@keyframes cheekGlow {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(0.99);
+  }
+  50% {
+    opacity: 0.82;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes ringPulse {
+  0% {
+    transform: scale(0.94);
+    opacity: 0.5;
+  }
+  70% {
+    transform: scale(1.2);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.2);
+    opacity: 0;
+  }
+}
+
+@keyframes voiceWave {
+  0%, 100% {
+    transform: scaleY(0.45);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeSlideDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes orbitSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-float-slow {
+  animation: float 5.6s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.animate-idle-sleek-bob {
+  animation: idleSleekBob 5.2s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+.animate-idle-orbit-sway {
+  animation: idleOrbitSway 5.8s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+.animate-idle-plush-bounce {
+  animation: idlePlushBounce 5.0s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+.animate-idle-cosmic-drift {
+  animation: idleCosmicDrift 6.2s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+.animate-idle-servo-step {
+  animation: idleServoStep 4.8s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+.animate-idle-dreamy-billow {
+  animation: idleDreamyBillow 6.6s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+.animate-idle-woodland-wiggle {
+  animation: idleWoodlandWiggle 5.4s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+.animate-idle-jaunty-nod {
+  animation: idleJauntyNod 5.1s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+.animate-idle-petal-sway {
+  animation: idlePetalSway 5.7s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+.animate-idle-liquid-jiggle {
+  animation: idleLiquidJiggle 5.3s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+.animate-idle-berry-hop {
+  animation: idleBerryHop 4.9s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+.animate-idle-fluffy-float {
+  animation: idleFluffyFloat 6.0s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.animate-expr-greeting,
+.animate-expr-listening,
+.animate-expr-thinking,
+.animate-expr-speaking,
+.animate-expr-happy {
+  animation: exprCalmFloat 5.4s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.animate-mouth-talk {
+  animation: mouthTalk 0.46s ease-in-out infinite;
+}
+
+.animate-mouth-led-talk {
+  animation: mouthLedTalk 0.44s ease-in-out infinite;
+}
+
+.animate-cheek-glow {
+  animation: cheekGlow 2.4s ease-in-out infinite;
+}
+
+.animate-shadow-breathe {
+  animation: shadowBreathe 5.4s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.animate-idle-blink {
+  animation: idleBlink 5.4s ease-in-out infinite;
+}
+
+.animate-eyelid-blink {
+  animation: eyelidBlink var(--blink-duration, 4.8s) ease-in-out infinite;
+  transform-origin: top center;
+}
+
+.animate-eye-gaze {
+  animation: eyeGaze var(--gaze-duration, 5.4s) ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 3.2s ease-in-out infinite;
+}
+
+.animate-ring-pulse {
+  animation: ringPulse 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-ring-pulse-delayed {
+  animation: ringPulse 2.8s cubic-bezier(0.22, 1, 0.36, 1) 1.4s infinite;
+}
+
+.animate-voice-wave {
+  animation: voiceWave 1.35s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.animate-fade-slide {
+  animation: fadeSlideDown 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-orbit {
+  animation: orbitSpin 18s linear infinite;
+}
+
+.animate-process-spin {
+  animation: orbitSpin 6s linear infinite;
+}
+
+@keyframes screenEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-screen-enter {
+  animation: screenEnter 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-idle-sleek-bob,
+  .animate-idle-orbit-sway,
+  .animate-idle-plush-bounce,
+  .animate-idle-cosmic-drift,
+  .animate-idle-servo-step,
+  .animate-idle-dreamy-billow,
+  .animate-idle-woodland-wiggle,
+  .animate-idle-jaunty-nod,
+  .animate-idle-petal-sway,
+  .animate-idle-liquid-jiggle,
+  .animate-idle-berry-hop,
+  .animate-idle-fluffy-float,
+  .animate-expr-greeting,
+  .animate-expr-listening,
+  .animate-expr-thinking,
+  .animate-expr-speaking,
+  .animate-expr-happy,
+  .animate-mouth-talk,
+  .animate-mouth-led-talk,
+  .animate-cheek-glow,
+  .animate-shadow-breathe,
+  .animate-idle-blink,
+  .animate-eyelid-blink,
+  .animate-eye-gaze,
+  .animate-pulse-glow,
+  .animate-ring-pulse,
+  .animate-ring-pulse-delayed,
+  .animate-voice-wave,
+  .animate-orbit,
+  .animate-process-spin,
+  .animate-screen-enter {
+    animation: none !important;
+  }
+}
+
+/* Mobile Safe Areas */
+.safe-top {
+  padding-top: max(12px, env(safe-area-inset-top));
+}
+
+.safe-bottom {
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
+}
+
+/* Hide scrollbars but keep touch scrollability */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

@@ -1,0 +1,136 @@
+{
+  "entities": {
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "User theme, AI companion personalization, and smart glasses preferences for CEASER NIX.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth user ID matching the owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name shown in Profile.",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "companionName": {
+          "type": "string",
+          "description": "Custom nickname for the CEASER AI companion.",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "avatarAppearance": {
+          "type": "string",
+          "enum": ["Classic Lavender", "Cosmic Violet", "Prism Aura"],
+          "description": "Visual aura/appearance theme for the AI companion."
+        },
+        "avatarHat": {
+          "type": "string",
+          "enum": ["Classic Halo", "Cyber Star", "Neon Wings", "None"],
+          "description": "Selected orbital accessory style."
+        },
+        "avatarGlasses": {
+          "type": "string",
+          "enum": ["Black Vision Pro", "Neon Violet Visor", "Titanium Minimal"],
+          "description": "Selected smart glasses frame style on avatar."
+        },
+        "avatarCharacter": {
+          "type": "string",
+          "enum": ["nix", "ceaser", "mushi", "acoro", "petali", "dropi", "berri", "puffi", "bubble", "nova", "pixel", "cloud"],
+          "maxLength": 24,
+          "description": "Selected 3D AI companion character in Avatar Studio."
+        },
+        "avatarHatItem": {
+          "type": "string",
+          "enum": ["none", "beret", "beanie", "bucket", "wizard", "flower_crown", "party", "cowboy", "baseball"],
+          "maxLength": 24,
+          "description": "Selected layered hat asset ID in Avatar Studio."
+        },
+        "avatarGlassesItem": {
+          "type": "string",
+          "enum": ["none", "smart_black", "round", "futuristic", "purple_tinted"],
+          "maxLength": 24,
+          "description": "Selected layered eyewear asset ID in Avatar Studio."
+        },
+        "avatarHeadphones": {
+          "type": "string",
+          "enum": ["none", "studio_lavender"],
+          "maxLength": 24,
+          "description": "Selected layered headphones asset ID in Avatar Studio."
+        },
+        "avatarAccessory": {
+          "type": "string",
+          "enum": ["none", "bow", "stars", "flowers", "headphones", "halo"],
+          "maxLength": 24,
+          "description": "Selected layered accessory asset ID in Avatar Studio."
+        },
+        "avatarColor": {
+          "type": "string",
+          "enum": ["lavender", "violet", "pink", "baby_blue", "mint", "soft_peach"],
+          "maxLength": 24,
+          "description": "Selected colour aura theme in Avatar Studio."
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["dark", "light"],
+          "description": "Preferred UI color theme."
+        },
+        "tintLevel": {
+          "type": "string",
+          "enum": ["Clear", "20% Violet", "50% Sunglass", "80% Polarized"],
+          "description": "Electrochromic lens tint setting."
+        },
+        "audioMode": {
+          "type": "string",
+          "enum": ["Spatial 3D", "Active Noise Cancellation", "Transparency"],
+          "description": "Acoustic profile mode."
+        },
+        "hudBrightness": {
+          "type": "number",
+          "description": "Micro-OLED HUD brightness percentage (10-100)."
+        },
+        "wakeWordEnabled": {
+          "type": "boolean",
+          "description": "Whether hands-free wake word is enabled."
+        },
+        "onboardingCompleted": {
+          "type": "boolean",
+          "description": "Whether the user completed or skipped avatar onboarding."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when record was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when record was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "companionName",
+        "avatarAppearance",
+        "avatarHat",
+        "avatarGlasses",
+        "theme",
+        "onboardingCompleted",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/preferences/settings": {
+      "schema": { "$ref": "#/entities/UserPreferences" },
+      "description": "Owner-isolated user preferences, theme, and CEASER companion customization settings."
+    }
+  }
+}

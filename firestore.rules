@@ -1,0 +1,153 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net: Deny all reads and writes by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Hardened Global Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidUserPreferences(data, userId) {
+      return data.keys().hasAll([
+        'uid',
+        'displayName',
+        'companionName',
+        'avatarAppearance',
+        'avatarHat',
+        'avatarGlasses',
+        'theme',
+        'onboardingCompleted',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'uid',
+        'displayName',
+        'companionName',
+        'avatarAppearance',
+        'avatarHat',
+        'avatarGlasses',
+        'avatarCharacter',
+        'avatarHatItem',
+        'avatarGlassesItem',
+        'avatarHeadphones',
+        'avatarAccessory',
+        'avatarColor',
+        'avatarExpression',
+        'theme',
+        'tintLevel',
+        'audioMode',
+        'hudBrightness',
+        'wakeWordEnabled',
+        'onboardingCompleted',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.uid is string
+      && data.uid.size() >= 1
+      && data.uid.size() <= 128
+      && data.uid == userId
+      && data.uid == request.auth.uid
+      && data.displayName is string
+      && data.displayName.size() >= 1
+      && data.displayName.size() <= 64
+      && data.companionName is string
+      && data.companionName.size() >= 1
+      && data.companionName.size() <= 32
+      && data.avatarAppearance is string
+      && data.avatarAppearance.size() <= 32
+      && data.avatarAppearance in ['Classic Lavender', 'Cosmic Violet', 'Prism Aura']
+      && data.avatarHat is string
+      && data.avatarHat.size() <= 32
+      && data.avatarHat in ['Classic Halo', 'Cyber Star', 'Neon Wings', 'None']
+      && data.avatarGlasses is string
+      && data.avatarGlasses.size() <= 32
+      && data.avatarGlasses in ['Black Vision Pro', 'Neon Violet Visor', 'Titanium Minimal']
+      && (!('avatarCharacter' in data) || (data.avatarCharacter is string && data.avatarCharacter.size() <= 24 && data.avatarCharacter in ['nix', 'ceaser', 'mushi', 'acoro', 'petali', 'dropi', 'berri', 'puffi', 'bubble', 'nova', 'pixel', 'cloud']))
+      && (!('avatarHatItem' in data) || (data.avatarHatItem is string && data.avatarHatItem.size() <= 24 && data.avatarHatItem in ['none', 'beret', 'beanie', 'bucket', 'wizard', 'flower_crown', 'party', 'cowboy', 'baseball']))
+      && (!('avatarGlassesItem' in data) || (data.avatarGlassesItem is string && data.avatarGlassesItem.size() <= 24 && data.avatarGlassesItem in ['none', 'smart_black', 'round', 'futuristic', 'purple_tinted']))
+      && (!('avatarHeadphones' in data) || (data.avatarHeadphones is string && data.avatarHeadphones.size() <= 24 && data.avatarHeadphones in ['none', 'studio_lavender']))
+      && (!('avatarAccessory' in data) || (data.avatarAccessory is string && data.avatarAccessory.size() <= 24 && data.avatarAccessory in ['none', 'bow', 'stars', 'flowers', 'headphones', 'halo']))
+      && (!('avatarColor' in data) || (data.avatarColor is string && data.avatarColor.size() <= 24 && data.avatarColor in ['lavender', 'violet', 'pink', 'baby_blue', 'mint', 'soft_peach']))
+      && (!('avatarExpression' in data) || (data.avatarExpression is string && data.avatarExpression.size() <= 24 && data.avatarExpression in ['happy', 'sad', 'angry', 'surprised', 'neutral']))
+      && data.theme is string
+      && data.theme.size() <= 10
+      && data.theme in ['dark', 'light']
+      && data.onboardingCompleted is bool
+      && (!('tintLevel' in data) || (data.tintLevel is string && data.tintLevel.size() <= 32 && data.tintLevel in ['Clear', '20% Violet', '50% Sunglass', '80% Polarized']))
+      && (!('audioMode' in data) || (data.audioMode is string && data.audioMode.size() <= 32 && data.audioMode in ['Spatial 3D', 'Active Noise Cancellation', 'Transparency']))
+      && (!('hudBrightness' in data) || (data.hudBrightness is number && data.hudBrightness >= 10 && data.hudBrightness <= 100))
+      && (!('wakeWordEnabled' in data) || data.wakeWordEnabled is bool);
+    }
+
+    // Owner-isolated user preferences & companion customization
+    match /users/{userId}/preferences/settings {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isValidId(userId)
+        && isVerified()
+        && isOwner(userId)
+        && isValidUserPreferences(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(userId)
+        && isVerified()
+        && isOwner(userId)
+        && isValidUserPreferences(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName',
+          'companionName',
+          'avatarAppearance',
+          'avatarHat',
+          'avatarGlasses',
+          'avatarCharacter',
+          'avatarHatItem',
+          'avatarGlassesItem',
+          'avatarHeadphones',
+          'avatarAccessory',
+          'avatarColor',
+          'avatarExpression',
+          'theme',
+          'tintLevel',
+          'audioMode',
+          'hudBrightness',
+          'wakeWordEnabled',
+          'onboardingCompleted',
+          'updatedAt'
+        ]);
+
+      allow delete: if isValidId(userId) && isOwner(userId);
+    }
+  }
+}

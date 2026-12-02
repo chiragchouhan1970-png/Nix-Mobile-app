@@ -1,0 +1,6 @@
+{
+  "name": "CEASER NIX - Smart Glasses Assistant",
+  "description": "Next-generation AI companion and smart glasses interface with glossy 3D CEASER mascot, voice assistant, moments capture, and explore tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
