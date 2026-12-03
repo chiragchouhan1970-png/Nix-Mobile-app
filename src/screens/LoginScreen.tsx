@@ -243,7 +243,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                 <ChevronLeft className="w-5 h-5" />
               </button>
             )}
-            <div className="flex items-center space-x-1">
+            <div className="flex items-center space-x-1.5">
               <h1
                 className={`text-[20px] font-bold tracking-[0.22em] uppercase font-['Space_Grotesk'] ${
                   isDark ? 'text-white' : 'text-neutral-900'
@@ -255,10 +255,10 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                 ✦
               </span>
               <span
-                className={`ml-1 text-[10px] font-mono font-bold px-2 py-0.5 rounded-full border ${
+                className={`ml-1 text-[10px] font-mono font-bold tracking-wider px-2.5 py-0.5 rounded-full border ${
                   isDark
-                    ? 'bg-purple-500/15 border-purple-500/30 text-purple-300'
-                    : 'bg-purple-100 border-purple-200 text-purple-700'
+                    ? 'bg-purple-500/20 border-purple-500/35 text-purple-200'
+                    : 'bg-purple-100/90 border-purple-200 text-purple-800 shadow-2xs'
                 }`}
               >
                 NIX
@@ -269,10 +269,10 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
           <button
             onClick={onToggleTheme}
             title={isDark ? 'Switch to Light Theme' : 'Switch to Dark Theme'}
-            className={`p-2 rounded-full transition-all duration-300 ${
+            className={`p-2.5 rounded-full transition-all duration-300 ${
               isDark
                 ? 'bg-neutral-900/80 text-purple-300 border border-purple-500/30 hover:bg-neutral-800'
-                : 'bg-white/80 text-purple-700 border border-purple-200 hover:bg-purple-50 shadow-xs'
+                : 'bg-white/90 text-purple-700 border border-purple-200/80 hover:bg-purple-50 shadow-2xs'
             }`}
           >
             {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
@@ -281,11 +281,11 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
       </header>
 
       {/* Main Content */}
-      <div className="flex-1 flex flex-col justify-between px-6 pb-4 overflow-y-auto no-scrollbar z-10">
+      <div className="flex-1 flex flex-col justify-between px-6 pb-5 overflow-y-auto no-scrollbar z-10">
         {/* 2. Large Fully Visible Mascot + 3. Greeting + 4. Short Description */}
-        <div className="flex-1 flex flex-col items-center justify-center py-2 relative">
+        <div className="flex-1 flex flex-col items-center justify-center py-3 relative">
           {showQuip && (
-            <div className="absolute top-0 z-30 px-3.5 py-1.5 rounded-full bg-purple-900/95 border border-purple-400/50 text-white text-[11px] font-semibold shadow-xl animate-fade-slide">
+            <div className="absolute top-1 z-30 px-4 py-1.5 rounded-full bg-purple-950/95 border border-purple-400/40 text-white text-[11.5px] font-semibold shadow-xl backdrop-blur-md animate-fade-slide">
               {CEASER_LOGIN_GREETINGS[mascotQuipIndex]}
             </div>
           )}
@@ -305,10 +305,10 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
             />
           </button>
 
-          <div className="text-center mt-3 space-y-1">
+          <div className="text-center mt-3.5 space-y-1">
             <h2
               className={`font-extrabold tracking-tight font-['Space_Grotesk'] ${
-                authMode === 'welcome' ? 'text-[28px] leading-tight' : 'text-[22px] leading-tight'
+                authMode === 'welcome' ? 'text-[30px] leading-tight' : 'text-[24px] leading-tight'
               } ${isDark ? 'text-white' : 'text-neutral-900'}`}
             >
               {authMode === 'signup'
@@ -320,7 +320,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                 : "Hey, I'm CEASER."}
             </h2>
             <p
-              className={`text-[14px] font-medium flex items-center justify-center space-x-1 ${
+              className={`text-[14px] font-medium flex items-center justify-center space-x-1.5 ${
                 isDark ? 'text-neutral-300' : 'text-neutral-600'
               }`}
             >
@@ -333,29 +333,32 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                   ? 'Enter your email for a recovery link.'
                   : 'Your world just got a little smarter.'}
               </span>
-              <span className="text-purple-400 text-xs">✦</span>
+              <span className="text-purple-500 dark:text-purple-400 text-xs font-bold">✦</span>
             </p>
           </div>
         </div>
 
-        {/* Status / Confirmation Banner */}
+        {/* Status / Logout Notification Banner */}
         {statusMessage && (
           <div
-            className={`mb-3 p-3 rounded-2xl border text-[11.5px] leading-snug ${
+            className={`mb-3 px-4 py-2.5 rounded-2xl border text-xs leading-snug flex items-center justify-between backdrop-blur-md ${
               isDark
-                ? 'bg-emerald-950/35 border-emerald-500/35 text-emerald-200'
-                : 'bg-emerald-50 border-emerald-200 text-emerald-800'
+                ? 'bg-purple-950/40 border-purple-500/30 text-purple-200'
+                : 'bg-white/85 border-purple-200/90 text-purple-950 shadow-sm'
             }`}
           >
-            <p>{statusMessage}</p>
+            <div className="flex items-center space-x-2 min-w-0">
+              <span className="w-2 h-2 rounded-full bg-purple-500 shrink-0" />
+              <span className="truncate">{statusMessage}</span>
+            </div>
             {needsEmailConfirm && (
               <button
                 type="button"
                 onClick={handleResendConfirmation}
                 disabled={isLoading}
-                className="mt-1.5 text-[11px] font-semibold underline hover:opacity-80 disabled:opacity-50"
+                className="ml-2 text-[11px] font-semibold underline shrink-0 hover:opacity-80 disabled:opacity-50"
               >
-                Resend confirmation email
+                Resend
               </button>
             )}
           </div>
@@ -364,10 +367,10 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
         {/* Error Alert */}
         {errorMessage && (
           <div
-            className={`mb-3 p-3 rounded-2xl border text-[11.5px] leading-snug flex items-start space-x-2 ${
+            className={`mb-3 p-3 rounded-2xl border text-[11.5px] leading-snug flex items-start space-x-2 backdrop-blur-md ${
               isDark
                 ? 'bg-red-950/40 border-red-500/30 text-red-200'
-                : 'bg-red-50 border-red-200 text-red-700'
+                : 'bg-red-50/90 border-red-200 text-red-700 shadow-2xs'
             }`}
           >
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-400" />
@@ -389,15 +392,15 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
 
         {/* 5, 6, 7, 8: Consistent Action Stack */}
         {authMode === 'welcome' ? (
-          <div className="space-y-2.5 pt-2 shrink-0">
+          <div className="space-y-3 pt-1 shrink-0">
             {/* 5. Continue with Google */}
             <button
               onClick={handleGoogleSignIn}
               disabled={isLoading}
-              className={`w-full h-12 px-4 rounded-2xl font-semibold text-sm flex items-center justify-center space-x-2.5 transition-all active:scale-[0.98] shadow-lg disabled:opacity-60 ${
+              className={`w-full h-12 px-4 rounded-2xl font-semibold text-sm flex items-center justify-center space-x-2.5 transition-all active:scale-[0.98] shadow-sm hover:shadow-md disabled:opacity-60 ${
                 isDark
-                  ? 'bg-white text-neutral-900 hover:bg-neutral-100 shadow-[0_8px_24px_rgba(168,85,247,0.2)]'
-                  : 'bg-neutral-900 text-white hover:bg-neutral-800 shadow-[0_8px_20px_rgba(0,0,0,0.15)]'
+                  ? 'bg-white text-neutral-900 hover:bg-neutral-100'
+                  : 'bg-white text-neutral-900 hover:bg-neutral-50 border border-purple-100/60 shadow-[0_4px_16px_rgba(124,58,237,0.08)]'
               }`}
             >
               <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
@@ -429,23 +432,23 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                 setAuthMode('signin');
               }}
               disabled={isLoading}
-              className="w-full h-12 px-4 rounded-2xl font-semibold text-sm bg-gradient-to-r from-violet-600 via-purple-600 to-indigo-600 text-white shadow-[0_6px_22px_rgba(147,51,234,0.42)] hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-center space-x-2"
+              className="w-full h-12 px-4 rounded-2xl font-semibold text-sm bg-gradient-to-r from-violet-600 via-purple-600 to-indigo-600 text-white shadow-[0_6px_20px_rgba(124,58,237,0.32)] hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center space-x-2"
             >
               <Mail className="w-4 h-4 shrink-0" />
               <span>Continue with Email</span>
             </button>
 
             {/* 7. Create Account & Sign In (clean non-wrapping alignment) */}
-            <div className="grid grid-cols-2 gap-2 pt-0.5">
+            <div className="grid grid-cols-2 gap-2.5 pt-0.5">
               <button
                 onClick={() => {
                   setErrorMessage(null);
                   setAuthMode('signup');
                 }}
-                className={`h-10 rounded-xl text-xs font-semibold transition-colors whitespace-nowrap ${
+                className={`h-11 rounded-xl text-xs font-semibold transition-all active:scale-[0.98] whitespace-nowrap border ${
                   isDark
-                    ? 'bg-white/5 text-purple-300 hover:bg-white/10 border border-white/10'
-                    : 'bg-white/80 text-purple-700 hover:bg-white border border-purple-200/80'
+                    ? 'bg-white/5 text-purple-200 hover:bg-white/10 border-white/10'
+                    : 'bg-white/90 text-purple-900 hover:bg-white border-purple-200/90 shadow-2xs'
                 }`}
               >
                 Create Account
@@ -455,10 +458,10 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                   setErrorMessage(null);
                   setAuthMode('signin');
                 }}
-                className={`h-10 rounded-xl text-xs font-semibold transition-colors whitespace-nowrap ${
+                className={`h-11 rounded-xl text-xs font-semibold transition-all active:scale-[0.98] whitespace-nowrap border ${
                   isDark
-                    ? 'bg-white/5 text-neutral-200 hover:bg-white/10 border border-white/10'
-                    : 'bg-white/80 text-neutral-700 hover:bg-white border border-purple-200/80'
+                    ? 'bg-white/5 text-neutral-200 hover:bg-white/10 border-white/10'
+                    : 'bg-white/90 text-neutral-800 hover:bg-white border-purple-200/90 shadow-2xs'
                 }`}
               >
                 Sign In
@@ -474,59 +477,59 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                   : 'bg-purple-100/70 border-purple-200 text-purple-900 hover:bg-purple-100'
               }`}
             >
-              <Sparkles className="w-3.5 h-3.5 text-purple-400 shrink-0" />
+              <Sparkles className="w-3.5 h-3.5 text-purple-500 shrink-0" />
               <span>Continue as Guest (Demo)</span>
             </button>
           </div>
         ) : (
-          <form onSubmit={handleEmailSubmit} className="space-y-3 pt-2 shrink-0">
+          <form onSubmit={handleEmailSubmit} className="space-y-3 pt-1 shrink-0">
             {authMode === 'signup' && (
               <div
-                className={`flex items-center h-12 px-3.5 rounded-2xl border transition-colors ${
+                className={`flex items-center h-12 px-4 rounded-2xl border transition-all backdrop-blur-sm ${
                   isDark
                     ? 'bg-[#150f24]/90 border-purple-500/25 text-white focus-within:border-purple-400'
-                    : 'bg-white/95 border-purple-200 text-neutral-900 focus-within:border-purple-500'
+                    : 'bg-white/80 border-purple-200/90 text-neutral-900 focus-within:border-purple-500 shadow-2xs'
                 }`}
               >
-                <UserIcon className="w-4 h-4 text-purple-400 mr-2.5 shrink-0" />
+                <UserIcon className="w-4 h-4 text-purple-500 mr-3 shrink-0" />
                 <input
                   type="text"
                   value={displayName}
                   onChange={(e) => setDisplayName(e.target.value)}
                   placeholder="Your name (e.g. Alex Chen)"
                   maxLength={64}
-                  className="w-full bg-transparent text-xs sm:text-sm focus:outline-hidden placeholder:text-neutral-400"
+                  className="w-full bg-transparent text-xs sm:text-sm focus:outline-hidden placeholder:text-neutral-400 font-medium"
                 />
               </div>
             )}
 
             <div
-              className={`flex items-center h-12 px-3.5 rounded-2xl border transition-colors ${
+              className={`flex items-center h-12 px-4 rounded-2xl border transition-all backdrop-blur-sm ${
                 isDark
                   ? 'bg-[#150f24]/90 border-purple-500/25 text-white focus-within:border-purple-400'
-                  : 'bg-white/95 border-purple-200 text-neutral-900 focus-within:border-purple-500'
+                  : 'bg-white/80 border-purple-200/90 text-neutral-900 focus-within:border-purple-500 shadow-2xs'
               }`}
             >
-              <Mail className="w-4 h-4 text-purple-400 mr-2.5 shrink-0" />
+              <Mail className="w-4 h-4 text-purple-500 mr-3 shrink-0" />
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Email address"
                 required
-                className="w-full bg-transparent text-xs sm:text-sm focus:outline-hidden placeholder:text-neutral-400"
+                className="w-full bg-transparent text-xs sm:text-sm focus:outline-hidden placeholder:text-neutral-400 font-medium"
               />
             </div>
 
             {authMode !== 'forgot' && (
               <div
-                className={`flex items-center h-12 px-3.5 rounded-2xl border transition-colors ${
+                className={`flex items-center h-12 px-4 rounded-2xl border transition-all backdrop-blur-sm ${
                   isDark
                     ? 'bg-[#150f24]/90 border-purple-500/25 text-white focus-within:border-purple-400'
-                    : 'bg-white/95 border-purple-200 text-neutral-900 focus-within:border-purple-500'
+                    : 'bg-white/80 border-purple-200/90 text-neutral-900 focus-within:border-purple-500 shadow-2xs'
                 }`}
               >
-                <Lock className="w-4 h-4 text-purple-400 mr-2.5 shrink-0" />
+                <Lock className="w-4 h-4 text-purple-500 mr-3 shrink-0" />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   value={password}
@@ -534,12 +537,12 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                   placeholder={authMode === 'signup' ? 'Create password (6+ chars)' : 'Password'}
                   required
                   minLength={6}
-                  className="w-full bg-transparent text-xs sm:text-sm focus:outline-hidden placeholder:text-neutral-400"
+                  className="w-full bg-transparent text-xs sm:text-sm focus:outline-hidden placeholder:text-neutral-400 font-medium"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="text-neutral-400 hover:text-purple-400 ml-1 p-1"
+                  className="text-neutral-400 hover:text-purple-500 ml-1 p-1"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -547,7 +550,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
             )}
 
             {authMode === 'signin' && (
-              <div className="flex justify-end -mt-1">
+              <div className="flex justify-end -mt-0.5">
                 <button
                   type="button"
                   onClick={() => {
@@ -556,7 +559,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                     setNeedsEmailConfirm(false);
                     setAuthMode('forgot');
                   }}
-                  className="text-[11px] font-semibold text-purple-400 hover:underline"
+                  className="text-[11.5px] font-semibold text-purple-600 dark:text-purple-400 hover:underline"
                 >
                   Forgot password?
                 </button>
@@ -566,7 +569,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full h-12 px-4 rounded-2xl font-semibold text-sm bg-gradient-to-r from-violet-600 via-purple-600 to-indigo-600 text-white shadow-[0_6px_22px_rgba(147,51,234,0.42)] hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-center space-x-2 disabled:opacity-60"
+              className="w-full h-12 px-4 rounded-2xl font-semibold text-sm bg-gradient-to-r from-violet-600 via-purple-600 to-indigo-600 text-white shadow-[0_6px_20px_rgba(124,58,237,0.32)] hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center space-x-2 disabled:opacity-60"
             >
               <span>
                 {isLoading
@@ -589,7 +592,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                   setNeedsEmailConfirm(false);
                   setAuthMode(authMode === 'signup' || authMode === 'forgot' ? 'signin' : 'signup');
                 }}
-                className={`font-medium ${
+                className={`font-semibold ${
                   isDark ? 'text-neutral-300 hover:text-white' : 'text-neutral-600 hover:text-neutral-900'
                 }`}
               >
@@ -601,7 +604,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
               <button
                 type="button"
                 onClick={onContinueAsGuest}
-                className="text-purple-400 font-semibold hover:underline whitespace-nowrap"
+                className="text-purple-600 dark:text-purple-400 font-semibold hover:underline whitespace-nowrap"
               >
                 Guest Demo
               </button>

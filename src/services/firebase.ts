@@ -167,7 +167,7 @@ const VALID_GLASSES_ITEMS = [
   'futuristic',
   'purple_tinted',
 ] as const;
-const VALID_ACCESSORIES = ['none', 'bow', 'stars', 'flowers', 'halo'] as const;
+const VALID_ACCESSORIES = ['none', 'bow', 'headphones', 'flowers', 'halo'] as const;
 const VALID_COLORS = ['lavender', 'violet', 'pink', 'baby_blue', 'mint', 'soft_peach'] as const;
 
 function sanitizePreferences(uid: string, prefs: Partial<UserPreferences>): Omit<UserPreferences, 'uid'> & { uid: string } {
@@ -197,8 +197,9 @@ function sanitizePreferences(uid: string, prefs: Partial<UserPreferences>): Omit
     ? prefs.avatarGlassesItem!
     : 'smart_black';
   const rawAccessory = prefs.avatarAccessory as string | undefined;
-  const safeAccessory = VALID_ACCESSORIES.includes(rawAccessory as any)
-    ? (rawAccessory as any)
+  const mappedAccessory = rawAccessory === 'stars' ? 'headphones' : rawAccessory;
+  const safeAccessory = VALID_ACCESSORIES.includes(mappedAccessory as any)
+    ? (mappedAccessory as any)
     : 'none';
   const safeColor = VALID_COLORS.includes(prefs.avatarColor as any)
     ? prefs.avatarColor!

@@ -76,8 +76,8 @@ const DEFAULT_GLASSES_SETTINGS: GlassesSettings = {
   hapticFeedback: true,
   hudBrightness: 85,
   gestureControls: true,
-  avatarHat: 'Classic Halo',
-  avatarGlasses: 'Black Vision Pro',
+  avatarHat: 'None',
+  avatarGlasses: 'None',
   avatarAppearance: 'Classic Lavender',
   companionName: 'CEASER',
   avatarStudio: DEFAULT_AVATAR_STUDIO_CONFIG,
@@ -95,6 +95,8 @@ function readStoredSettings(storageKey: string): GlassesSettings {
       return {
         ...DEFAULT_GLASSES_SETTINGS,
         ...parsed,
+        avatarHat: 'None',
+        avatarGlasses: 'None',
         avatarStudio: normalizeAvatarStudioConfig(parsed.avatarStudio),
       };
     }
@@ -695,7 +697,7 @@ function CeaserAppShell() {
         className={`w-full sm:max-w-[420px] h-[100dvh] sm:h-[852px] sm:max-h-[94dvh] flex flex-col relative overflow-hidden transition-colors duration-500 sm:rounded-[44px] ${
           isDark
             ? 'bg-radial-[at_top_center] from-[#140b26] via-[#090412] to-[#040108] text-white sm:shadow-[0_24px_64px_rgba(0,0,0,0.8)] sm:border sm:border-purple-500/20'
-            : 'bg-[linear-gradient(168deg,#fcf9fc_0%,#f7f1fb_38%,#f2e8fa_72%,#efe3f8_100%)] text-neutral-900 sm:shadow-[0_24px_60px_rgba(124,58,237,0.14),0_4px_16px_rgba(17,24,39,0.06)] sm:border sm:border-white/80'
+            : 'bg-[linear-gradient(170deg,#fcf7fc_0%,#f5edf7_40%,#efe3f6_75%,#e8d9f4_100%)] text-neutral-900 sm:shadow-[0_24px_60px_rgba(124,58,237,0.12),0_4px_16px_rgba(17,24,39,0.04)] sm:border sm:border-white/90'
         }`}
       >
         {/* Subtle Ambient Nebula Glow Layers */}

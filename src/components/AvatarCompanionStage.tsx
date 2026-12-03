@@ -86,8 +86,19 @@ export const AvatarCompanionStage: React.FC<AvatarCompanionStageProps> = ({
     canRenderExternalGlasses &&
     (glassesDef.id === 'smart_black' || glassesDef.id === 'purple_tinted');
 
-  // Keep body exclusively on slow, gentle vertical floating across ALL states (zero shake/tilt/bounce)
-  const bodyMotionClass = shouldFloat ? anim.idleMotionClass : '';
+  // Character remains naturally stationary when idle; animates meaningfully only during active states
+  const bodyMotionClass =
+    expression === 'greeting'
+      ? 'animate-expr-greeting'
+      : expression === 'listening'
+      ? 'animate-expr-listening'
+      : expression === 'thinking'
+      ? 'animate-expr-thinking'
+      : expression === 'speaking'
+      ? 'animate-expr-listening'
+      : expression === 'happy'
+      ? 'animate-expr-success'
+      : '';
 
   const gazeShift =
     expression === 'thinking'
@@ -375,17 +386,9 @@ export const AvatarCompanionStage: React.FC<AvatarCompanionStageProps> = ({
       return (
         <div
           aria-hidden="true"
-          className="absolute inset-0 pointer-events-none select-none z-40"
+          className="absolute inset-0 pointer-events-none select-none z-40 flex items-center justify-center"
         >
-          <span className="absolute top-[10%] left-[12%] text-purple-400 text-xs animate-pulse-glow">
-            ✦
-          </span>
-          <span
-            className="absolute top-[12%] right-[10%] text-fuchsia-400 text-sm animate-pulse-glow"
-            style={{ animationDelay: '220ms' }}
-          >
-            ✦
-          </span>
+          <span className="w-[82%] h-[82%] rounded-full border border-purple-300/35 animate-pulse-glow" />
         </div>
       );
     }
@@ -396,13 +399,34 @@ export const AvatarCompanionStage: React.FC<AvatarCompanionStageProps> = ({
   const renderAccessoryLayer = () => {
     if (!accessoryDef.image || accessoryDef.id === 'none') return null;
 
+    if (accessoryDef.id === 'headphones') {
+      const a = charDef.headphoneAnchor;
+      return (
+        <img
+          src={accessoryDef.image}
+          alt={accessoryDef.label}
+          decoding="async"
+          draggable={false}
+          className="absolute pointer-events-none select-none h-auto z-[24]"
+          style={{
+            top: `${a.topPct}%`,
+            left: `${a.leftPct}%`,
+            width: `${a.widthPct}%`,
+            transform: `translate(-50%, -50%) rotate(${a.rotateDeg ?? 0}deg)`,
+          }}
+        />
+      );
+    }
+
     if (accessoryDef.id === 'bow') {
       const a = charDef.bowAnchor;
       return (
         <img
           src={accessoryDef.image}
           alt={accessoryDef.label}
-          className="absolute pointer-events-none select-none h-auto z-[35] drop-shadow-md"
+          decoding="async"
+          draggable={false}
+          className="absolute pointer-events-none select-none h-auto z-[35]"
           style={{
             top: `${a.topPct}%`,
             left: `${a.leftPct}%`,
@@ -415,13 +439,16 @@ export const AvatarCompanionStage: React.FC<AvatarCompanionStageProps> = ({
 
     if (accessoryDef.id === 'halo') {
       const a = charDef.haloAnchor;
+      const hasHatOffset = hatDef.id !== 'none' ? -8 : 0;
       return (
         <img
           src={accessoryDef.image}
           alt={accessoryDef.label}
+          decoding="async"
+          draggable={false}
           className="absolute pointer-events-none select-none h-auto z-20 opacity-95"
           style={{
-            top: `${a.topPct}%`,
+            top: `${a.topPct + hasHatOffset}%`,
             left: `${a.leftPct}%`,
             width: `${a.widthPct}%`,
             transform: `translate(-50%, -50%) rotate(${a.rotateDeg ?? 0}deg)`,
@@ -430,13 +457,15 @@ export const AvatarCompanionStage: React.FC<AvatarCompanionStageProps> = ({
       );
     }
 
-    // Stars or flowers float gracefully alongside companion without obscuring eyes
+    // Botanical pin attaches cleanly onto the companion's chest/lapel (never floating in mid-air)
     const a = charDef.floatingDecorAnchor;
     return (
       <img
         src={accessoryDef.image}
         alt={accessoryDef.label}
-        className="absolute pointer-events-none select-none h-auto z-30 drop-shadow-[0_4px_12px_rgba(168,85,247,0.45)]"
+        decoding="async"
+        draggable={false}
+        className="absolute pointer-events-none select-none h-auto z-[35]"
         style={{
           top: `${a.topPct}%`,
           left: `${a.leftPct}%`,
@@ -500,15 +529,17 @@ export const AvatarCompanionStage: React.FC<AvatarCompanionStageProps> = ({
           <img
             src={charDef.image}
             alt={`${charDef.name} 3D companion`}
+            decoding="async"
+            draggable={false}
             onLoad={(e) => {
               const img = e.currentTarget;
               if (img.naturalWidth > 0 && img.naturalHeight > 0) {
                 setMeasuredRatio(img.naturalWidth / img.naturalHeight);
               }
             }}
-            className="w-full h-full object-fill pointer-events-none select-none transition-all duration-300"
+            className="w-full h-full object-fill pointer-events-none select-none"
             style={{
-              filter: `${colorDef.cssFilter === 'none' ? '' : `${colorDef.cssFilter} `}drop-shadow(0 10px 22px rgba(139,92,246,0.3))`,
+              filter: colorDef.cssFilter === 'none' ? undefined : colorDef.cssFilter,
             }}
           />
 
@@ -523,7 +554,9 @@ export const AvatarCompanionStage: React.FC<AvatarCompanionStageProps> = ({
             <img
               src={glassesDef.image}
               alt={glassesDef.label}
-              className="absolute pointer-events-none select-none h-auto z-20 transition-all duration-200"
+              decoding="async"
+              draggable={false}
+              className="absolute pointer-events-none select-none h-auto z-20"
               style={{
                 top: `${charDef.eyeAnchor.topPct + (glassesDef.yOffsetPct ?? 0)}%`,
                 left: `${charDef.eyeAnchor.leftPct}%`,
@@ -538,7 +571,9 @@ export const AvatarCompanionStage: React.FC<AvatarCompanionStageProps> = ({
             <img
               src={hatDef.image}
               alt={hatDef.label}
-              className="absolute pointer-events-none select-none h-auto z-30 drop-shadow-[0_6px_12px_rgba(0,0,0,0.35)] transition-all duration-200"
+              decoding="async"
+              draggable={false}
+              className="absolute pointer-events-none select-none h-auto z-30"
               style={{
                 top: `${charDef.hatAnchor.topPct + (hatDef.yOffsetPct ?? 0)}%`,
                 left: `${charDef.hatAnchor.leftPct}%`,

@@ -33,9 +33,7 @@ import { useGlobalAvatar } from '../context/AvatarContext';
 
 type StudioCategory =
   | 'characters'
-  | 'hats'
   | 'glasses'
-  | 'accessories'
   | 'colours';
 
 interface AvatarStudioScreenProps {
@@ -125,16 +123,12 @@ export const AvatarStudioScreen: React.FC<AvatarStudioScreenProps> = ({
   };
 
   const activeChar = getCharacterDef(draftConfig.character);
-  const activeHat = getHatDef(draftConfig.hat);
   const activeGlasses = getGlassesDef(draftConfig.glasses);
-  const activeAccessory = getAccessoryDef(draftConfig.accessory);
   const activeColor = getColorDef(draftConfig.color);
 
   const categories: Array<{ id: StudioCategory; label: string }> = [
     { id: 'characters', label: 'Characters' },
-    { id: 'hats', label: 'Hats' },
     { id: 'glasses', label: 'Glasses' },
-    { id: 'accessories', label: 'Accessories' },
     { id: 'colours', label: 'Colours' },
   ];
 
@@ -279,13 +273,11 @@ export const AvatarStudioScreen: React.FC<AvatarStudioScreenProps> = ({
                 : previewExpression === 'speaking'
                 ? activeChar.animation.speakingTone
                 : [
-                    activeHat.id !== 'none' ? activeHat.label : null,
                     activeChar.hasBuiltInGlasses
                       ? 'Signature Smart Glasses'
                       : activeGlasses.id !== 'none'
                       ? activeGlasses.label
                       : null,
-                    activeAccessory.id !== 'none' ? activeAccessory.label : null,
                   ]
                     .filter(Boolean)
                     .join(' • ') || activeChar.tagline}
@@ -395,37 +387,6 @@ export const AvatarStudioScreen: React.FC<AvatarStudioScreenProps> = ({
           </div>
         )}
 
-        {activeCategory === 'hats' && (
-          <div className="grid grid-cols-3 gap-2.5">
-            {AVATAR_HATS.map((hat) => {
-              const selected = draftConfig.hat === hat.id;
-              return (
-                <button
-                  key={hat.id}
-                  type="button"
-                  onClick={() => updateDraft({ hat: hat.id })}
-                  className={cardBase(selected)}
-                >
-                  <div className="w-14 h-14 flex items-center justify-center p-1">
-                    {hat.image ? (
-                      <img
-                        src={hat.image}
-                        alt={hat.label}
-                        className="w-full h-full object-contain"
-                      />
-                    ) : (
-                      <Ban className="w-6 h-6 opacity-45" />
-                    )}
-                  </div>
-                  <span className="text-[10.5px] font-semibold text-center leading-tight mt-1">
-                    {hat.label}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        )}
-
         {activeCategory === 'glasses' && (
           <div className="space-y-2.5">
             {activeChar.hasBuiltInGlasses && (
@@ -436,7 +397,7 @@ export const AvatarStudioScreen: React.FC<AvatarStudioScreenProps> = ({
                     : 'bg-purple-50 border-purple-200 text-purple-900'
                 }`}
               >
-                {activeChar.name} has built-in signature smart glasses. Other frames are unavailable for {activeChar.name}—select Bubble, Nova, Pixel, or Cloud to wear custom eyewear.
+                {activeChar.name} features integrated signature smart glasses. Select Mushi, Nova, Pixel, Bubble, Cloud, or other companions to customize eyewear.
               </div>
             )}
             <div className="grid grid-cols-3 gap-2.5">
@@ -485,37 +446,6 @@ export const AvatarStudioScreen: React.FC<AvatarStudioScreenProps> = ({
                 );
               })}
             </div>
-          </div>
-        )}
-
-        {activeCategory === 'accessories' && (
-          <div className="grid grid-cols-3 gap-2.5">
-            {AVATAR_ACCESSORIES.map((acc) => {
-              const selected = draftConfig.accessory === acc.id;
-              return (
-                <button
-                  key={acc.id}
-                  type="button"
-                  onClick={() => updateDraft({ accessory: acc.id })}
-                  className={cardBase(selected)}
-                >
-                  <div className="w-14 h-14 flex items-center justify-center p-1">
-                    {acc.image ? (
-                      <img
-                        src={acc.image}
-                        alt={acc.label}
-                        className="w-full h-full object-contain"
-                      />
-                    ) : (
-                      <Ban className="w-6 h-6 opacity-45" />
-                    )}
-                  </div>
-                  <span className="text-[10.5px] font-semibold text-center leading-tight mt-1">
-                    {acc.label}
-                  </span>
-                </button>
-              );
-            })}
           </div>
         )}
 

@@ -35,9 +35,10 @@ export type AvatarGlassesId =
 export type AvatarAccessoryId =
   | 'none'
   | 'bow'
-  | 'stars'
+  | 'headphones'
   | 'flowers'
-  | 'halo';
+  | 'halo'
+  | 'stars';
 export type AvatarColorId =
   | 'lavender'
   | 'violet'
@@ -118,7 +119,7 @@ export interface GlassesSettings {
   hudBrightness: number;
   gestureControls: boolean;
   avatarHat: 'Classic Halo' | 'Cyber Star' | 'Neon Wings' | 'None';
-  avatarGlasses: 'Black Vision Pro' | 'Neon Violet Visor' | 'Titanium Minimal';
+  avatarGlasses: 'Black Vision Pro' | 'Neon Violet Visor' | 'Titanium Minimal' | 'None';
   avatarAppearance?: AvatarAppearance;
   companionName?: string;
   avatarStudio?: AvatarStudioConfig;
